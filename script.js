@@ -20,7 +20,7 @@ const CutNotice = `1. <b>교재/ 컴퓨터 싸인펜/ 화이트</b>가 없는 �
 3. <b>신규 학생은 OMR 카드 윗부분에 '신규'라고 표기한 후 이름과 학교만 작성하시고, 아는 단어만 체크해 주세요. (재시험 없음)`;
 
 // 쉬는시간 문구
-const breakMsg = '복도에서 각자 자기 주간오렌지 가져가세요';
+const breakMsg = '';
 
 // ================== 공지 저장/로드 유틸 ==================
 function getSavedNotice() {
@@ -126,8 +126,8 @@ function startTimer(seconds, title) {
   } else if (title === '쉬는 시간') {
     subText = breakMsg;
   } else {
-    subText = 'OMR 수험번호는 010 제외하고 학생 전화번호 적어주세요.';
-    document.getElementById('timer-subtext').style.display = 'block';
+    subText = '';
+    document.getElementById('timer-subtext').style.display = 'none';
   }
   const subEl = document.getElementById('timer-subtext');
   subEl.innerHTML = subText;
