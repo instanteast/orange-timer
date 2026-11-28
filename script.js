@@ -253,9 +253,9 @@ function getDayName(date) {
 
 // ✅ 모의고사 일정 목록 (원하는 만큼 추가/수정 가능)
 const MOCK_SCHEDULE = [
-  { label: '3모', date: '2026-03-24' },
-  { label: '6모', date: '2026-06-04' },
-  { label: '9모', date: '2026-09-02' },
+  { label: '3모', date: '2027-03-24' },
+  { label: '6모', date: '2027-06-02' },
+  { label: '8모', date: '2026-08-25' },
 ];
 
 function updateDates() {
@@ -302,7 +302,7 @@ function updateDates() {
   }
 
   // ✅ 수능 D-Day (그대로 사용)
-  const dday2027Date = '2026-11-19';
+  const dday2027Date = '2027-11-18';
   const suEl = document.getElementById('dday-2027');
   if (suEl) suEl.innerHTML = `<span class="highlight">27수능</span><br>[D-${calcDday(dday2027Date)}]`;
 }
