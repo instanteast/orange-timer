@@ -255,7 +255,7 @@ function getDayName(date) {
 const MOCK_SCHEDULE = [
   { label: '3모', date: '2027-03-24' },
   { label: '6모', date: '2027-06-02' },
-  { label: '8모', date: '2026-08-25' },
+  { label: '8모', date: '2027-08-25' },
 ];
 
 function updateDates() {
@@ -302,9 +302,9 @@ function updateDates() {
   }
 
   // ✅ 수능 D-Day (그대로 사용)
-  const dday2027Date = '2027-11-18';
-  const suEl = document.getElementById('dday-2027');
-  if (suEl) suEl.innerHTML = `<span class="highlight">27수능</span><br>[D-${calcDday(dday2027Date)}]`;
+  const dday2028Date = '2027-11-18';
+  const suEl = document.getElementById('dday-2028');
+  if (suEl) suEl.innerHTML = `<span class="highlight">28수능</span><br>[D-${calcDday(dday2028Date)}]`;
 }
 
 
