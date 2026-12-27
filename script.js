@@ -201,7 +201,8 @@ function runTimer(duration) {
         // ✅ 종료 오버레이는 여기서만
         const overlay = document.getElementById('end-overlay');
         if (overlay) {
-          overlay.textContent = "⏰ 끝났습니다!";
+          overlay.innerHTML = '<div class="end-check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><p></p><strong>끝났습니다</strong><small>화면을 터치하면 처음으로 돌아갑니다</small>';
+          overlay.querySelector('p').textContent = document.getElementById('timer-title').textContent;
           overlay.classList.remove('hidden');
           overlay.classList.add('timer-end-overlay');
         }
@@ -309,105 +310,6 @@ function updateDates() {
 
 
 /* ================== Easter Egg ================== */
-let titleClickCount = 0;
-let rainActive = false;
-
-function getActiveScreenId() {
-  const active = document.querySelector('.screen:not(.hidden)');
-  return active ? active.id : null;
-}
-
-/* 🍊 비 효과 */
-function createOrangeRain() {
-  if (rainActive || getActiveScreenId() !== 'main') return;
-  rainActive = true;
-
-  const rainContainer = document.createElement('div');
-  Object.assign(rainContainer.style, {
-    position: 'fixed',
-    top: 0, left: 0,
-    width: '100%', height: '100%',
-    pointerEvents: 'none',
-    zIndex: 9999,
-    overflow: 'hidden'
-  });
-  document.body.appendChild(rainContainer);
-
-  const emojis = ['🍊'];
-  for (let i = 0; i < 120; i++) {
-    const drop = document.createElement('div');
-    drop.textContent = emojis[0];
-    drop.classList.add("orange-drop"); // ✅ fill-mode 적용용 클래스
-    drop.style.position = 'absolute';
-    drop.style.left = `${Math.random() * 100}vw`;
-    drop.style.fontSize = `${Math.random() * 24 + 24}px`;
-    drop.style.animation = `orange-rain ${3 + Math.random() * 2}s linear ${Math.random() * 3}s infinite`;
-    drop.style.setProperty("--drift", `${Math.random() * 40 - 20}px`);
-    rainContainer.appendChild(drop);
-  }
-
-  setTimeout(() => {
-    rainContainer.remove();
-    rainActive = false;
-  }, 10000);
-}
-
-/* 🍊 폭죽 효과 */
-function createOrangeExplosion() {
-  if (rainActive || getActiveScreenId() !== 'main') return;
-  rainActive = true;
-
-  const explosionContainer = document.createElement('div');
-
-  // ✅ 화면 랜덤 위치에서 터지도록 수정
-  const randTop = Math.random() * 80 + 10;   // 10%~90%
-  const randLeft = Math.random() * 80 + 10;  // 10%~90%
-  Object.assign(explosionContainer.style, {
-    position: 'fixed',
-    top: `${randTop}%`,
-    left: `${randLeft}%`,
-    width: '0', height: '0',
-    pointerEvents: 'none',
-    zIndex: 9999
-  });
-  document.body.appendChild(explosionContainer);
-
-  const emojis = ['🍊'];
-  for (let i = 0; i < 40; i++) {
-    const piece = document.createElement('div');
-    piece.textContent = emojis[0];
-    piece.style.position = 'absolute';
-    piece.style.fontSize = `${Math.random() * 20 + 20}px`;
-
-    const angle = Math.random() * 2 * Math.PI;
-    const distance = Math.random() * 200 + 100;
-    piece.style.setProperty("--dx", `${Math.cos(angle) * distance}px`);
-    piece.style.setProperty("--dy", `${Math.sin(angle) * distance}px`);
-    piece.style.animation = `orange-explosion 1s ease-out forwards`;
-
-    explosionContainer.appendChild(piece);
-  }
-
-  setTimeout(() => {
-    explosionContainer.remove();
-    rainActive = false;
-  }, 1200);
-}
-
-/* --- 제목 클릭 시 발동 --- */
-document.addEventListener("DOMContentLoaded", () => {
-  const title = document.querySelector('h1');
-  if (title) {
-    title.addEventListener('click', () => {
-      if (++titleClickCount === 5) {
-        if (Math.random() > 0.5) createOrangeRain();
-        else createOrangeExplosion();
-        titleClickCount = 0;
-      }
-    });
-  }
-});
-
 // ================== DOMContentLoaded ==================
 document.addEventListener("DOMContentLoaded", () => {
   // 키보드 단축키
@@ -431,17 +333,6 @@ document.addEventListener("DOMContentLoaded", () => {
   updateDates();
   if (!document.body.classList.contains("dark-mode")) {
     toggleDarkMode();
-  }
-
-  const title = document.querySelector('h1');
-  if (title) {
-    title.addEventListener('click', () => {
-      titleClickCount++;
-      if (titleClickCount === 5) {
-        createOrangeRain();
-        titleClickCount = 0;
-      }
-    });
   }
 
   resetUIHideTimer();
@@ -589,6 +480,9 @@ function setAlarmFromLastTimer() {
 }
 
 
+
+// 화면 크기 바뀔 때마다 폰트 크기 재조정
+window.addEventListener('resize', fitTimerFontSize);
 
 // 화면 크기 바뀔 때마다 폰트 크기 재조정
 window.addEventListener('resize', fitTimerFontSize);
