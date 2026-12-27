@@ -2,13 +2,12 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Orange English</title>
 
   <!-- 폰트 -->
-  <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
   <!-- 외부 CSS -->
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   
   <!-- Firebase SDKs -->
@@ -43,28 +42,28 @@
 <body>
   <!-- 상단 바 -->
   <header class="topbar">
-    <button class="back-btn" onclick="goBack()" aria-label="뒤로 가기">➤</button>
+    <button class="back-btn" onclick="goBack()" aria-label="뒤로 가기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="topbar-title" aria-hidden="true">Orange English Timer</div>
     <div class="topbar-actions">
       <button id="dark-mode-toggle" onclick="toggleDarkMode()" class="dark-mode-btn" aria-label="다크 모드 전환">☾</button>
-      <button class="fullscreen-btn" onclick="toggleFullscreen()" aria-label="전체화면 전환">⛶</button>
+      <button class="fullscreen-btn" onclick="toggleFullscreen()" aria-label="전체화면 전환"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
     </div>
   </header>
 
   <!-- 버전 정보 -->
-  <div class="version-info">v1.9.0 | 2026-12-26</div>
+  <div class="version-info">v1.9.0 | 2026-12-26 | <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Weather data by Open-Meteo.com</a></div>
 
   <!-- 메인 화면 -->
   <div id="main" class="screen">
     <div class="container">
       <h1>Orange English</h1>
       <div class="button-container">
-        <button class="orange-btn" onclick="showScreen('notice')">공지사항</button>
-        <button class="orange-btn" onclick="startTimer(600, '단어 테스트')">단어 테스트</button>
-        <button class="orange-btn" onclick="showScreen('reading-test')">독해 테스트</button>
-        <button class="orange-btn" onclick="startTimer(4200, '모의고사')">모의고사</button>
-        <button class="orange-btn" onclick="startTimer(600, '쉬는 시간')">쉬는 시간</button>
-        <button class="orange-btn" onclick="showScreen('notice-editor')">공지 편집</button>
+        <button class="orange-btn" style="--tint:#ff9f0a" onclick="showScreen('notice')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l8 4V6l-8 4zM18 9a4 4 0 010 6"/></svg></i><b>공지사항</b><small>오늘의 안내</small></button>
+        <button class="orange-btn" style="--tint:#0a84ff" onclick="startTimer(600, '단어 테스트')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L10 5l5 14M7 14h6M17 9h3M17 13h3"/></svg></i><b>단어 테스트</b><small>10분</small></button>
+        <button class="orange-btn" style="--tint:#30b85a" onclick="showScreen('reading-test')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v14"/></svg></i><b>독해 테스트</b><small>시간 직접 설정</small></button>
+        <button class="orange-btn" style="--tint:#bf5af2" onclick="startTimer(4200, '모의고사')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg></i><b>모의고사</b><small>70분</small></button>
+        <button class="orange-btn" style="--tint:#ff6482" onclick="startTimer(600, '쉬는 시간')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v5a5 5 0 01-5 5h-1a5 5 0 01-5-5zM16 10h1a3 3 0 010 6h-1M9 3v3M13 3v3"/></svg></i><b>쉬는 시간</b><small>10분</small></button>
+        <button class="orange-btn" style="--tint:#8e8e93" onclick="showScreen('notice-editor')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></i><b>공지 편집</b><small>내용 바꾸기</small></button>
       </div>
     </div>
   </div>
@@ -151,13 +150,43 @@
   </div>
 
   <!-- 오른쪽 아래 미니 시계 -->
+  <div id="snow" aria-hidden="true"></div>
+  <svg id="mascot" viewBox="0 0 120 112" role="button" tabindex="0" aria-label="오렌지 캐릭터">
+    <defs>
+      <filter id="fur" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="6"/>
+      </filter>
+      <radialGradient id="peel" cx="40%" cy="30%" r="75%">
+        <stop offset="0" stop-color="#ffcf7a"/><stop offset=".55" stop-color="#ff9a1f"/><stop offset="1" stop-color="#e86a00"/>
+      </radialGradient>
+    </defs>
+    <path d="M60 24C60 16 62 12 66 9" fill="none" stroke="#6b4a1f" stroke-width="4" stroke-linecap="round"/>
+    <path d="M65 14C73 3 87 4 92 9C86 19 74 21 65 14Z" fill="#48b04f"/>
+    <ellipse cx="60" cy="66" rx="52" ry="44" fill="url(#peel)" filter="url(#fur)"/>
+    <g class="eye"><ellipse cx="44" cy="60" rx="6.5" ry="10" fill="#17120f"/><circle cx="42" cy="55.5" r="2.4" fill="#fff"/></g>
+    <g class="eye"><ellipse cx="76" cy="60" rx="6.5" ry="10" fill="#17120f"/><circle cx="74" cy="55.5" r="2.4" fill="#fff"/></g>
+    <g class="winter">
+      <path d="M90 94l13 17-13 4-9-19z" fill="#2f7d72"/>
+      <path d="M10 82Q60 98 110 82Q111 96 101 103Q60 118 19 103Q9 96 10 82Z" fill="#2f7d72" stroke="#245f57" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M14 93Q60 108 106 93" fill="none" stroke="#f4ead5" stroke-width="4" stroke-dasharray="5 4"/>
+      <path d="M84 108l10-3M86 112l10-3" stroke="#f4ead5" stroke-width="3"/>
+    </g>
+    <g class="spring" fill="#ff9ec4"><circle cx="30" cy="27" r="6"/><circle cx="39" cy="33" r="6"/><circle cx="35" cy="43" r="6"/><circle cx="25" cy="43" r="6"/><circle cx="21" cy="33" r="6"/><circle cx="30" cy="35" r="5" fill="#ffe066"/></g>
+    <g class="summer"><path d="M12 82Q60 112 108 82" fill="none" stroke="#3ba7ff" stroke-width="13" stroke-linecap="round"/><path d="M12 82Q60 112 108 82" fill="none" stroke="#fff" stroke-width="13" stroke-dasharray="14 16"/></g>
+    <path class="autumn" d="M27 18l5 10 9-4-3 11 9 4-10 5 2 8-10-4-5 10-3-12-10 1 7-8-7-8 11 1z" fill="#b9471f"/>
+    <g class="band"><path d="M13 49Q60 27 107 49" fill="none" stroke="#fff" stroke-width="17"/><text x="60" y="43" text-anchor="middle" font-size="14" font-weight="800" fill="#e5252a">열공</text><path d="M106 48l12-5M106 51l11 8" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
+    <g class="zzz" fill="#8e8e93" font-weight="800"><text x="94" y="30" font-size="14">z</text><text x="104" y="17" font-size="18">z</text></g>
+    <g class="say"><rect x="-86" y="-38" width="170" height="44" rx="22" fill="#fff" stroke="#d2d2d7"/><text x="-1" y="-9" text-anchor="middle" font-size="20" font-weight="700" fill="#1d1d1f">오늘도 화이팅!</text></g>
+  </svg>
+
   <div id="mini-clock" aria-live="polite" aria-label="현재 시각"></div>
 
   <!-- JS -->
   <script src="script.js"></script>
 
   <!-- 타이머 종료시 풀 오버레이 -->
-  <div id="end-overlay" class="hidden"></div>
+  <div id="end-overlay" class="hidden" role="button" tabindex="0" onclick="goBack()"></div>
 
   <script>
  if ("serviceWorker" in navigator) {
@@ -167,9 +196,94 @@
  }
 
 </script>
+<script>
+  // 일시정지 버튼 아이콘을 상태에 맞게 바꿉니다
+  const pb = document.getElementById('pause-btn');
+  new MutationObserver(() => pb.classList.toggle('paused', pb.textContent === '▶'))
+    .observe(pb, { childList: true });
+</script>
+<script>
+  // ===== 오렌지 캐릭터 =====
+  const mascot = document.getElementById('mascot');
+  const eyes = mascot.querySelectorAll('.eye');
+  const lookAt = (x, y) => eyes.forEach((el) => { el.style.transform = `translate(${x}px, ${y}px)`; });
+
+  // 1. 1분 동안 움직임이 없으면 졸기
+  let sleepTimer;
+  function wake() {
+    mascot.classList.remove('sleep');
+    clearTimeout(sleepTimer);
+    sleepTimer = setTimeout(() => { mascot.classList.add('sleep'); lookAt(0, 0); }, 60000);
+  }
+  ['pointermove', 'pointerdown', 'keydown'].forEach((t) => document.addEventListener(t, wake));
+  wake();
+
+  // 눈이 마우스(터치)를 따라감
+  document.addEventListener('pointermove', (e) => {
+    const r = mascot.getBoundingClientRect();
+    if (!r.width) return;
+    const dx = e.clientX - (r.left + r.width / 2);
+    const dy = e.clientY - (r.top + r.height / 2);
+    const d = Math.hypot(dx, dy) || 1;
+    const k = Math.min(1, d / 200) / d;
+    lookAt(dx * k * 8, dy * k * 7);
+  });
+
+  // 2, 3. 누르면 통 튀며 한마디
+  let sayTimer;
+  function poke() {
+    mascot.classList.remove('boing');
+    void mascot.getBoundingClientRect();
+    mascot.classList.add('boing', 'talk');
+    clearTimeout(sayTimer);
+    sayTimer = setTimeout(() => mascot.classList.remove('talk'), 2000);
+  }
+  mascot.addEventListener('click', poke);
+  mascot.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); poke(); }
+  });
+
+  // 겨울에 내리는 눈
+  const snow = document.getElementById('snow');
+  for (let i = 0; i < 45; i++) {
+    const f = document.createElement('i');
+    const size = 4 + Math.random() * 6;
+    const time = 9 + Math.random() * 9;
+    f.style.cssText = `left:${Math.random() * 100}%; width:${size}px; height:${size}px; animation-duration:${time}s; animation-delay:${-Math.random() * time}s`;
+    snow.appendChild(f);
+  }
+
+  // 대치동에 지금 눈이나 비가 올 때만 내리기 (날씨: Open-Meteo, 10분마다 확인)
+  // 시험해 보려면 주소 끝에 ?snow=1 또는 ?rain=1
+  const params = new URLSearchParams(location.search);
+  async function checkSnow() {
+    let snowing = params.get('snow') === '1';
+    let raining = params.get('rain') === '1';
+    try {
+      const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=37.4945&longitude=127.0625&current=snowfall,rain,showers,weather_code', { cache: 'no-store' });
+      const { current } = await res.json();
+      const code = current.weather_code;
+      snowing = snowing || current.snowfall > 0 || [71, 73, 75, 77, 85, 86].includes(code);
+      raining = raining || current.rain > 0 || current.showers > 0 || [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99].includes(code);
+    } catch (err) {
+      console.warn('날씨를 불러오지 못했습니다:', err);
+    }
+    snow.classList.toggle('on', snowing || raining);
+    snow.classList.toggle('rain', raining && !snowing);
+  }
+  checkSnow();
+  setInterval(checkSnow, 10 * 60 * 1000);
+
+  // 4, 5. 모의고사 7일 전부터 머리띠, 계절마다 소품
+  function dress() {
+    const m = new Date().getMonth() + 1;
+    const season = m >= 3 && m <= 5 ? 'spring' : m >= 6 && m <= 8 ? 'summer' : m >= 9 && m <= 11 ? 'autumn' : 'winter';
+    mascot.dataset.season = season;
+    const left = document.getElementById('dday-mock').textContent.match(/D-(\d+|DAY)/i);
+    mascot.classList.toggle('exam', !!left && (left[1].toUpperCase() === 'DAY' || Number(left[1]) <= 7));
+  }
+  new MutationObserver(dress).observe(document.getElementById('dday-mock'), { childList: true, subtree: true });
+  dress();
+</script>
 </body>
 </html>
-
-
-
-
