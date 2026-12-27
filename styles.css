@@ -1,630 +1,118 @@
-/* ===== Design tokens ===== */
-:root {
-  --bg: #FAFAFA;
-  --text: #333;
-  --brand: #ff7a00;
-  --brand-strong: #ff6a00;
-  --muted: #888;
-  --card: #ffffff;
-  --border: #d0d0d0;
-  --radius: 16px;
-  --gap: 16px;
-  --shadow: 0 6px 16px rgba(0,0,0,.08);
+/* Orange English · Liquid Glass */
+:root{
+  --text:#1d1d1f; --muted:#62626a; --brand:#f56300; --bg:#eef0f6;
+  --glass:rgba(255,255,255,.5); --edge:rgba(255,255,255,.75); --shade:rgba(30,30,70,.12);
+  --orb1:#ffb65c; --orb2:#8ec5ff; --orb3:#e6a8ff;
+  --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Nanum Gothic",system-ui,sans-serif;
+}
+body.dark-mode{
+  --text:#f5f5f7; --muted:#b4b4bc; --brand:#ff9f0a; --bg:#07070c;
+  --glass:rgba(255,255,255,.09); --edge:rgba(255,255,255,.22); --shade:rgba(0,0,0,.45);
+  --orb1:#8a3d00; --orb2:#0b3d80; --orb3:#48206a;
+}
+*{box-sizing:border-box;}
+body{margin:0; min-height:100vh; font-family:var(--font); color:var(--text); background:var(--bg); text-align:center; word-break:keep-all; -webkit-font-smoothing:antialiased;}
+body::before{content:""; position:fixed; inset:0; z-index:-1; background:
+  radial-gradient(42vmax 42vmax at 12% 18%,var(--orb1),transparent 70%),
+  radial-gradient(48vmax 48vmax at 92% 30%,var(--orb2),transparent 70%),
+  radial-gradient(46vmax 46vmax at 45% 100%,var(--orb3),transparent 70%);}
+button,input,textarea{font-family:var(--font); color:var(--text);}
+button{cursor:pointer;}
+button:focus-visible{outline:3px solid #0a84ff; outline-offset:3px;}
+svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
+
+/* 유리 재질 */
+.orange-btn,.topbar-title,.back-btn,.topbar-actions,#mini-clock,.notice-content,.dday-box-bottom div,.reading-controls,.notice-textarea,.secondary-btn,#timer-display,#timer-title{
+  background:linear-gradient(135deg,rgba(255,255,255,.16),transparent 45%),var(--glass);
+  border:1px solid var(--edge);
+  box-shadow:inset 0 1px 1px var(--edge),inset 0 -8px 20px rgba(255,255,255,.05),0 10px 34px var(--shade);
+  -webkit-backdrop-filter:blur(24px) saturate(180%); backdrop-filter:blur(24px) saturate(180%);
 }
 
-body.dark-mode {
-  --bg: #111;
-  --text: #eaeaea;
-  --brand: #ffaa33;
-  --brand-strong: #ffbb55;
-  --muted: #9a9a9a;
-  --card: #1a1a1a;
-  --border: #2a2a2a;
-}
+/* 떠 있는 상단 바 */
+.topbar{position:sticky; top:0; z-index:2001; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:calc(env(safe-area-inset-top) + 12px) 16px 0; transition:opacity .3s;}
+.topbar-title{padding:12px 20px; border-radius:999px; font-size:14px; font-weight:600;}
+.back-btn{justify-self:start; width:46px; height:46px; border-radius:50%; display:grid; place-items:center; padding:0;}
+.topbar-actions{justify-self:end; display:flex; padding:3px; border-radius:999px;}
+.dark-mode-btn,.fullscreen-btn{width:40px; height:40px; border:0; border-radius:50%; background:none; display:grid; place-items:center; padding:0;}
+.dark-mode-btn{font-size:0;}
+.dark-mode-btn::before{content:"☾"; font-size:20px;}
+body.dark-mode .dark-mode-btn::before{content:"☀\FE0E";}
 
-/* ===== 기본 바디 스타일 ===== */
-body {
-  margin: 0;
-  font-family: 'Nanum Gothic', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  text-align: center;
-  font-weight: 500;
-}
+.screen{min-height:calc(100vh - 70px); padding:24px 0 80px;}
+.hidden{display:none !important;}
+.container{max-width:1100px; margin:0 auto; padding:0 20px;}
+h1{font-size:clamp(38px,7vw,76px); letter-spacing:-.03em; margin:6vh 0 0;}
+h2{font-size:clamp(28px,4.5vw,46px); letter-spacing:-.02em;}
 
-/* ===== 상단 바 ===== */
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 2001;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: var(--gap);
-  padding: calc(env(safe-area-inset-top) + 8px) 16px 8px;
-  background: var(--bg);
-  backdrop-filter: saturate(1.1) blur(4px);
-  border-bottom: 1px solid var(--border);
-  transition: transform .35s ease, opacity .35s ease;
-}
-.topbar.hide-ui { transform: translateY(-100%); opacity: 0; }
+/* 메인 타일 */
+.button-container{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; max-width:880px; margin:44px auto 0;}
+.orange-btn{display:flex; flex-direction:column; align-items:flex-start; text-align:left; min-height:180px; padding:22px; border-radius:34px; transition:transform .35s cubic-bezier(.3,1.6,.5,1);}
+.orange-btn i{width:52px; height:52px; border-radius:18px; display:grid; place-items:center; background:var(--tint); color:#fff; margin-bottom:auto; box-shadow:inset 0 1px 1px rgba(255,255,255,.6);}
+.orange-btn i svg{width:28px; height:28px;}
+.orange-btn b{font-size:clamp(19px,2.4vw,24px); margin-top:18px;}
+.orange-btn small{font-size:14px; color:var(--muted); margin-top:4px;}
+.orange-btn:hover{transform:translateY(-4px);}
+.orange-btn:active{transform:scale(.96);}
 
-.topbar-title {
-  font-family: 'Orbitron', sans-serif;
-  font-size: clamp(14px, 2.5vw, 18px);
-  font-weight: 700;
-  opacity: 0.8;
-  justify-self: center;
-  color: var(--text);
-}
+/* 공지 · D-day */
+.notice-content{max-width:880px; margin:16px auto 0; padding:28px 32px; border-radius:32px; font-size:clamp(18px,3vw,24px); line-height:1.65; white-space:pre-wrap;}
+.dday-box-bottom{display:flex; flex-wrap:wrap; gap:14px; max-width:880px; margin:18px auto 0;}
+.dday-box-bottom div{flex:1 1 220px; padding:20px; border-radius:26px; font-weight:600;}
+.highlight{color:var(--brand); font-weight:700;}
+.dday-box-bottom .dday-message{background:linear-gradient(135deg,#ff7a00,#ffb347); color:#1d1d1f;}
 
-.topbar-actions {
-  display: flex;
-  gap: 8px;
-  justify-self: end;
-}
+/* 입력 */
+.reading-controls{display:grid; justify-items:center; gap:18px; max-width:420px; margin:0 auto; padding:32px; border-radius:40px;}
+.reading-label{font-weight:600;}
+.time-inputs{display:flex; align-items:center; gap:10px; font-size:30px;}
+input[type=number]{width:120px; padding:12px; text-align:center; font-size:34px; border:1px solid var(--edge); border-radius:22px; background:var(--glass);}
+.notice-textarea{width:100%; min-height:48vh; padding:22px; border-radius:30px; font-size:20px; line-height:1.6; resize:vertical;}
+input:focus,textarea:focus{outline:3px solid var(--brand); outline-offset:2px;}
+.editor-help{color:var(--muted); font-size:14px; margin-bottom:14px;}
+.editor-actions{display:flex; justify-content:center; gap:12px; margin-top:16px;}
+.primary-btn,.secondary-btn{min-width:150px; padding:14px 30px; border-radius:999px; font-size:18px; font-weight:600;}
+.primary-btn{border:1px solid rgba(255,255,255,.5); background:linear-gradient(180deg,#ffa53d,#f56300); color:#fff; box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 8px 24px rgba(245,99,0,.35);}
 
-/* ===== 버튼: 시스템 ===== */
-.fullscreen-btn,
-.dark-mode-btn,
-.back-btn {
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  color: var(--text);
-  font-size: clamp(18px, 3.2vw, 24px);
-  line-height: 1;
-  padding: 4px 8px;
-  border-radius: 10px;
-  transition: background .2s ease, opacity .2s ease;
-}
-.fullscreen-btn:hover,
-.dark-mode-btn:hover,
-.back-btn:hover {
-  background: rgba(0,0,0,0.06);
-}
-body.dark-mode .fullscreen-btn:hover,
-body.dark-mode .dark-mode-btn:hover,
-body.dark-mode .back-btn:hover {
-  background: rgba(255,255,255,0.08);
-}
-.back-btn { transform: rotate(180deg); justify-self: start; }
+/* 타이머 */
+#timer-title{display:inline-block; margin:4px 0 14px; padding:10px 28px; border-radius:999px; font-size:clamp(18px,2.6vw,28px);}
+.timer-container{position:relative; height:60vh;}
+#timer-display{width:100%; height:100%; display:flex; align-items:center; justify-content:center; overflow:hidden; white-space:nowrap; border-radius:clamp(32px,6vw,64px); font-weight:700; line-height:1; letter-spacing:-.02em; font-variant-numeric:tabular-nums;}
+.pause-wrapper{position:absolute; right:20px; bottom:20px;}
+#pause-btn{width:64px; height:64px; border-radius:50%; font-size:0; border:1px solid var(--edge); background:var(--glass); box-shadow:inset 0 1px 1px var(--edge),0 6px 18px var(--shade); display:grid; place-items:center;}
+#pause-btn::before{content:""; width:18px; height:20px; border-left:6px solid; border-right:6px solid;}
+#pause-btn.paused::before{width:20px; height:22px; border:0; background:currentColor; clip-path:polygon(10% 0,100% 50%,10% 100%); margin-left:4px;}
+.time-hint{color:var(--muted); margin:8px 0;}
+#start-time,#end-time{display:none;}
+#progress-bar-container{width:88%; height:10px; margin:12px auto; border-radius:999px; overflow:hidden; background:var(--glass); border:1px solid var(--edge);}
+#progress-bar{height:100%; width:0; border-radius:999px; background:var(--brand); transition:width 1s linear;}
+#timer-subtext{font-size:clamp(15px,2.2vw,18px); padding:14px 22px;}
+.timer-end{font-size:clamp(36px,6vw,80px); font-weight:800; color:#ff453a; margin-top:20px;}
 
-/* ===== 버전 표시 ===== */
-.version-info {
-  position: fixed;
-  bottom: 10px;
-  left: 12px;
-  font-size: 12px;
-  color: var(--muted);
-  opacity: 0.9;
-  z-index: 500;
-}
+#mini-clock{position:fixed; right:16px; bottom:16px; z-index:999; padding:10px 20px; border-radius:999px; font-size:20px; font-weight:600; font-variant-numeric:tabular-nums;}
+.version-info{position:fixed; left:16px; bottom:16px; font-size:11px; color:var(--muted);}
 
-/* ===== 미니 시계 ===== */
-#mini-clock {
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
-  background: rgba(0,0,0,0.4);
-  color: #fff;
-  padding: 8px 14px;
-  border-radius: 12px;
-  font-size: 22px;
-  font-family: 'Arial', sans-serif;
-  z-index: 999;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-  border: 1px solid rgba(255,255,255,0.3);
-  backdrop-filter: blur(6px);
-}
+/* script.js가 쓰는 효과 */
+.blink{animation:blink 1s steps(2,start) infinite;}
+@keyframes blink{to{visibility:hidden;}}
+.pulse{animation:pulse 1s infinite;}
+@keyframes pulse{50%{border-color:#ff3b30; box-shadow:0 0 40px #ff3b30;}}
+.countdown-danger{animation:danger 1s infinite;}
+@keyframes danger{50%{color:#ff3b30;}}
+.timer-danger{color:#ff453a !important;}
+.timer-end-overlay{position:fixed; inset:0; z-index:3000; display:flex; align-items:center; justify-content:center; background:linear-gradient(160deg,#ffb340,#f56300); color:#fff; font-size:clamp(48px,10vw,120px); font-weight:800;}
+.hide-ui{opacity:0; pointer-events:none;}
+.hide-cursor{cursor:none !important;}
+.orange-drop{animation-fill-mode:backwards;}
+@keyframes orange-rain{0%{transform:translate(0,-10vh);}100%{transform:translate(var(--drift),110vh); opacity:.7;}}
+@keyframes orange-explosion{to{transform:translate(var(--dx),var(--dy)) scale(.8); opacity:0;}}
 
-/* ===== 각 화면 ===== */
-.screen {
-  display: none;
-  min-height: 100vh;
-  padding: 24px 0 40px;
+@media (max-width:700px){
+  .button-container{grid-template-columns:repeat(2,1fr); gap:12px;}
+  .orange-btn{min-height:154px; padding:18px; border-radius:28px;}
+  .topbar-title{display:none;}
+  .topbar-actions{grid-column:3;}
+  .timer-container{height:56vh;}
 }
-.screen:not(.hidden) { display: block; }
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
-/* ===== 타이포그래피 ===== */
-h1 {
-  font-family: 'Orbitron', sans-serif;
-  font-size: clamp(32px, 6vw, 64px);
-  margin: 2rem 0 1rem;
-  font-weight: 700;
-  color: var(--text);
-}
-h2 {
-  font-family: 'Orbitron', sans-serif;
-  font-size: clamp(24px, 4.5vw, 40px);
-  margin: 1rem 0;
-  font-weight: 700;
-  color: var(--text);
-}
-
-/* ===== 메인 액션 버튼들 ===== */
-.button-container {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  flex-wrap: wrap;
-  margin-top: 2rem;
-}
-
-/* ✅ 공통 버튼 스타일 (orange-btn + primary-btn) */
-.orange-btn,
-.primary-btn {
-  background: var(--brand);
-  border: 1px solid var(--brand-strong);
-  border-radius: var(--radius);
-  min-width: 200px;
-  padding: 12px 20px;
-  font-size: clamp(18px, 3.2vw, 22px);
-  font-weight: 700;
-  color: #fff;
-  cursor: pointer;
-  box-shadow: var(--shadow);
-  transition:
-    transform 0.12s ease,
-    box-shadow 0.2s ease,
-    filter 0.2s ease,
-    background 0.15s ease;
-}
-
-.orange-btn:focus-visible,
-.primary-btn:focus-visible {
-  outline: 3px solid rgba(0,0,0,0.25);
-  outline-offset: 2px;
-}
-
-.orange-btn:hover,
-.primary-btn:hover {   
-  transform: translateY(-2px) scale(1.03);
-  filter: brightness(1.06);
-  box-shadow: 0 6px 18px rgba(0,0,0,0.18); 
-}
-
-.orange-btn:active,
-.primary-btn:active {
-  transform: translateY(0) scale(0.98);
-  box-shadow: 0 3px 10px rgba(0,0,0,0.18);
-}
-
-body.dark-mode .orange-btn,
-body.dark-mode .primary-btn {
-  background: var(--brand);
-  color: #fff;
-  border: 1px solid var(--brand-strong);
-}
-
-/* ===== 텍스트 박스 ===== */
-.notice-content {
-  margin: 1rem auto 0;
-  padding: 1rem 1.25rem;
-  font-size: clamp(18px, 3vw, 24px);
-  line-height: 1.5;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  white-space: pre-wrap;
-  box-sizing: border-box;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-  color: var(--text);
-}
-
-/* ===== D-day 박스 ===== */
-.dday-box-bottom {
-  margin: 1.25rem auto 0;
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 12px;
-  padding: 1rem 1.25rem;
-  font-size: 1rem;
-  color: var(--text);
-  max-width: 1200px;
-  display: flex;
-  justify-content: center;
-  align-items: stretch;
-  gap: 12px;
-  flex-wrap: wrap;
-  text-align: center;
-  box-sizing: border-box;
-}
-.dday-box-bottom div {
-  background: var(--card);
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  padding: 0.8rem 1.2rem;
-  min-width: 220px;
-  flex: 1 1 220px;
-  box-sizing: border-box;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
-  font-weight: 700;
-  font-size: clamp(14px, 2.4vw, 18px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text);
-}
-
-/* ✅ 모든 모의고사 지난 뒤 응원 메시지용 스타일 */
-.dday-box-bottom .dday-message {
-  background: linear-gradient(135deg, #ff7a00 0%, #ffb347 40%, #ffd194 100%);
-  color: #fff;
-  border: none;
-  box-shadow: 0 8px 18px rgba(0,0,0,0.22);
-}
-
-body.dark-mode .dday-box-bottom .dday-message {
-  background: linear-gradient(135deg, #ff9d3b 0%, #ffb347 40%, #ffd194 100%);
-  color: #111;
-}
-
-/* ===== 강조 ===== */
-.highlight {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--brand);
-  font-weight: 700;
-  background: rgba(255, 122, 0, 0.1);
-  padding: 2px 8px;
-  border-radius: 999px;
-  letter-spacing: 0.04em;
-  font-size: 0.95em;
-}
-
-/* ===== 타이머 ===== */
-.timer-container {
-  width: 100%;
-  height: 60vh; /* 원하는 박스 높이로 조절 */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-/* ===== 타이머 숫자 & 테두리 ===== */
-#timer-display,
-.timer-huge {
-  width: 100%;
-  height: 100%;
-  font-size: 80%; /* 기본값, JS에서 동적으로 조절 가능 */
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: 0.04em;
-  color: var(--text);
-  background: none;
-  border: none;
-  box-sizing: border-box;
-  white-space: nowrap;
-  overflow: hidden;
-}
-
-/* 타이머 숫자에 테두리 추가 */
-#timer-display.timer-decorated,
-.timer-huge.timer-decorated {
-  width: 100%;
-  height: 100%;
-  border: 4px solid var(--brand);
-  border-radius: 24px;
-  background: var(--card);
-  box-shadow: 0 8px 15px rgba(0,0,0,0.08);
-  color: var(--text);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  /* 숫자와 테두리 사이에 아주 약간의 여백 */
-  padding: 0.5rem 1.2rem;
-  box-sizing: border-box;
-}
-body.dark-mode #timer-display.timer-decorated,
-body.dark-mode .timer-huge.timer-decorated {
-  border-color: var(--brand);
-  background: var(--card);
-  color: var(--text);
-}
-
-/* ===== 타이머 박스/버튼 ===== */
-.timer-container { position: relative; }
-.pause-wrapper {
-  position: absolute;
-  right: 1rem;
-  bottom: 1rem;
-  z-index: 100;
-}
-#pause-btn {
-  font-size: 3rem;
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: inherit;
-  opacity: 0.85;
-}
-
-
-/* 타이머 데코 */
-.timer-decorated, .title-decorated {
-  border: 3px solid var(--brand);
-  border-radius: 20px;
-  padding: 1rem;
-  margin: 1rem auto;
-  background: var(--card);
-  color: var(--text);
-  width: fit-content;
-  display: inline-block;
-  box-shadow: 0 8px 15px rgba(0,0,0,0.08);
-}
-
-/* 타이머 제목 */
-#timer-title,
-#timer-title.title-decorated {
-  font-size: clamp(18px, 2.2vw, 26px);
-  line-height: 1.1;
-  display: inline-block;
-  max-width: min(900px, 82%);
-  color: var(--text);
-}
-
-/* 타이머 하단 공지 박스 */
-#timer-subtext,
-#timer-subtext.notice-content {
-  font-size: clamp(14px, 2.2vw, 18px);
-  padding: 0.5rem 0.75rem;
-  margin-top: 0.5rem;
-  width: min(880px, 78%);
-  color: var(--text);
-}
-
-/* 진행 바 */
-#progress-bar-container {
-  width: 80%;
-  height: 10px;   /* 얇게 */
-  margin: 1rem auto;
-  border-radius: 6px;
-  overflow: hidden;
-  background: var(--card);
-  border: 1px solid var(--border);
-  position: relative;
-}
-
-/* 진행바 (애니메이션 적용) */
-#progress-bar {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, #00c853, #ffd600, #ff3d00);
-  background-size: 300% 100%;
-  animation: progressColor 5s linear infinite;
-  transition: width 1s linear;
-}
-
-/* 다크모드 컨테이너 유지 */
-body.dark-mode #progress-bar-container {
-  background: var(--card);
-  border: 1px solid var(--border);
-}
-
-/* 다크모드에서도 동일 애니메이션 */
-body.dark-mode #progress-bar {
-  background: linear-gradient(90deg, #00c853, #ffd600, #ff3d00);
-  background-size: 300% 100%;
-  animation: progressColor 5s linear infinite;
-}
-
-@keyframes progressColor {
-  0%   { background-position: 0% 50%; }
-  100% { background-position: 100% 50%; }
-}
-
-/* 일시정지 버튼 */
-.pause-wrapper {
-  position: absolute;
-  right: 1rem;
-  bottom: 1rem;
-  z-index: 100;
-}
-#pause-btn {
-  font-size: 1.5rem;
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: var(--text);
-  opacity: 0.7;
-  padding: 2px 4px;
-}
-
-/* 타이머 종료 메시지 */
-.timer-end {
-  font-size: clamp(36px, 6vw, 80px);
-  font-weight: 800;
-  color: #d32f2f;
-  margin-top: 2rem;
-}
-
-/* 시간 힌트 */
-.time-hint {
-  display: flex;
-  justify-content: space-between;
-  width: min(880px, 78%);
-  margin: 0 auto 0.5rem;
-  font-size: clamp(16px, 3.2vw, 20px);
-  color: var(--muted);
-}
-
-/* ===== 독해 설정 ===== */
-.reading-controls {
-  display: grid;
-  grid-template-columns: 1fr;
-  justify-items: center;
-  gap: 12px;
-  margin-top: 8px;
-}
-.reading-label { font-size: clamp(16px, 2.8vw, 22px); font-weight: 700; color: var(--text);}
-.time-inputs { display: flex; align-items: center; gap: 8px; }
-input[type="number"] {
-  font-size: clamp(22px, 4vw, 32px);
-  width: 110px;
-  padding: 0.4rem;
-  text-align: center;
-  border: 2px solid var(--brand);
-  border-radius: 10px;
-  background: var(--card);
-  color: var(--text);
-}
-
-/* secondary-btn은 기존 그대로 유지 */
-.secondary-btn {
-  background: transparent;
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 10px 16px;
-  font-size: clamp(18px, 3.4vw, 22px);
-  font-weight: 700;
-  cursor: pointer;
-}
-
-/* ===== 공지 편집기 ===== */
-.notice-textarea {
-  width: 100%;
-  min-height: 50vh;
-  padding: 12px 14px;
-  font-size: clamp(16px, 2.6vw, 20px);
-  line-height: 1.5;
-  border: 2px solid var(--brand);
-  border-radius: 12px;
-  background: var(--card);
-  color: var(--text);
-  box-sizing: border-box;
-  resize: vertical;
-  white-space: pre-wrap;
-}
-.editor-actions {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-  margin-top: 12px;
-}
-.editor-help {
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-/* ===== 기타 ===== */
-.hidden { display: none; }
-.blink { animation: blink-animation 1s steps(2, start) infinite; }
-@keyframes blink-animation { to { visibility: hidden; } }
-#orange-rain-container div {
-  will-change: top;
-  user-select: none;
-  pointer-events: none;
-  position: absolute;
-  animation: orange-rain-fall 2.5s linear forwards;
-}
-@keyframes orange-rain-fall {
-  0% { top: -10vh; }
-  100% { top: 100vh; }
-}
-.hide-ui { opacity: 0; pointer-events: none; transition: opacity .25s ease; }
-.hide-cursor { cursor: none !important; }
-
-/* 진행바 위 시작/종료 시간 숨기기 */
-#start-time, #end-time {
-  display: none;
-}
-
-/* ===== 타이머 박스 마지막 10초 펄스 효과 ===== */
-@keyframes pulse-border {
-  0% { border-color: var(--brand); box-shadow: 0 0 6px var(--brand); }
-  50% { border-color: #ff0000; box-shadow: 0 0 20px #ff0000; }
-  100% { border-color: var(--brand); box-shadow: 0 0 6px var(--brand); }
-}
-.pulse {
-  animation: pulse-border 1s infinite;
-}
-
-/* ===== 라스트 30초 시각효과 ===== */
-.countdown-danger {
-  animation: color-blink 1s infinite;
-}
-
-@keyframes color-blink {
-  0%,100% { color: #ff9b30; }
-  50% { color: #ff0000; }
-}
-
-/* 라이트 모드용 */
-body:not(.dark-mode) .timer-danger {
-  background: linear-gradient(145deg, #fff4e6, #ffe0e0);
-  color: #d32f2f !important;   /* 진한 빨강 */
-}
-
-/* 다크 모드용 */
-body.dark-mode .timer-danger {
-  background: linear-gradient(145deg, #ff7a00, #ff0000);
-  color: #fff !important;      /* 흰색 */
-}
-
-/* 타이머 종료 풀스크린 오버레이 */
-.timer-end-overlay {
-  position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  background: orange;   /* ✅ 불투명 오렌지 배경 */
-  color: #fff;
-  font-size: clamp(48px, 10vw, 120px);
-  font-weight: 900;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 3000; /* ✅ topbar보다 위로 */
-}
-
-/* 텍스트 에어리어 포커스 스타일 */
-.notice-textarea:focus {
-  outline: none;
-  border-color: #ff7a00;
-  box-shadow: 0 0 8px rgba(255,122,0,0.6);
-  transition: all 0.2s ease;
-}
-
-/* 🍊 비 애니메이션 */
-@keyframes orange-rain {
-  0%   { transform: translateY(-10vh) translateX(0); opacity: 1; }
-  100% { transform: translateY(110vh) translateX(var(--drift)); opacity: 0.7; }
-}
-.orange-drop {
-  animation-fill-mode: backwards; /* ✅ 딜레이 동안에도 -10vh에 있게 */
-}
-
-/* 🍊 폭죽 애니메이션 */
-@keyframes orange-explosion {
-  0%   { transform: translate(0,0) scale(1); opacity: 1; }
-  100% { transform: translate(var(--dx), var(--dy)) scale(0.8); opacity: 0; }
-}
-
-/* ✅ 모바일에서 타이머 영역 조금 더 크게 */
-@media (max-width: 600px) {
-  .timer-container {
-    height: 70vh;
-    padding: 0 8px;
-  }
-
-  .time-hint {
-    width: 90%;
-  }
-}
-
-/* ✅ 모션 민감 사용자 배려 */
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-  }
-}
+@media (prefers-reduced-transparency:reduce){ :root{--glass:#fff;} body.dark-mode{--glass:#1c1c1e;} }
+@media (prefers-reduced-motion:reduce){ *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition:none !important;} }
