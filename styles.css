@@ -100,12 +100,8 @@ input:focus,textarea:focus{outline:3px solid var(--brand); outline-offset:2px;}
 .countdown-danger{animation:danger 1s infinite;}
 @keyframes danger{50%{color:#ff3b30;}}
 .timer-danger{color:#ff453a !important;}
-.timer-end-overlay{position:fixed; inset:0; z-index:3000; display:flex; align-items:center; justify-content:center; background:linear-gradient(160deg,#ffb340,#f56300); color:#fff; font-size:clamp(48px,10vw,120px); font-weight:800;}
 .hide-ui{opacity:0; pointer-events:none;}
 .hide-cursor{cursor:none !important;}
-.orange-drop{animation-fill-mode:backwards;}
-@keyframes orange-rain{0%{transform:translate(0,-10vh);}100%{transform:translate(var(--drift),110vh); opacity:.7;}}
-@keyframes orange-explosion{to{transform:translate(var(--dx),var(--dy)) scale(.8); opacity:0;}}
 
 @media (max-width:700px){
   .button-container{grid-template-columns:repeat(2,1fr); gap:12px;}
@@ -116,3 +112,94 @@ input:focus,textarea:focus{outline:3px solid var(--brand); outline-offset:2px;}
 }
 @media (prefers-reduced-transparency:reduce){ :root{--glass:#fff;} body.dark-mode{--glass:#1c1c1e;} }
 @media (prefers-reduced-motion:reduce){ *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition:none !important;} }
+
+/* ===== 수정: 단색 배경 · 가운데 정렬 · 영문 제목 서체 ===== */
+:root{--bg:#fff; --glass:rgba(118,118,128,.09); --edge:rgba(60,60,67,.14); --shade:rgba(0,0,0,.07);}
+body.dark-mode{--bg:#000; --glass:rgba(255,255,255,.11); --edge:rgba(255,255,255,.18); --shade:rgba(0,0,0,.5);}
+body::before{display:none;}
+
+h1,.topbar-title{font-family:"Alegreya Sans",var(--font); font-weight:800; letter-spacing:0;}
+.topbar-title{font-size:17px;}
+
+
+
+.dday-box-bottom div{display:flex; flex-direction:column; align-items:center; justify-content:center;}
+
+/* 다크/화이트 전환 아이콘: 글자 대신 도형으로 그려 정가운데에 둠 */
+.dark-mode-btn::before,body.dark-mode .dark-mode-btn::before{
+  content:""; width:22px; height:22px; background:currentColor;
+  -webkit-mask:var(--icon) center/contain no-repeat; mask:var(--icon) center/contain no-repeat;
+}
+.dark-mode-btn{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 14.5A8.5 8.5 0 019.500 4a8.500 8.500 0 1010.500 10.500z'/%3E%3C/svg%3E");}
+body.dark-mode .dark-mode-btn{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4.500' fill='black'/%3E%3Cpath d='M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19'/%3E%3C/svg%3E");}
+
+/* ===== 수정: D-day 크기 · 아이콘 가운데 ===== */
+.dday-box-bottom{max-width:1000px; gap:16px;}
+.notice-content#notice-content{max-width:1000px;}
+.dday-box-bottom div{min-height:150px; padding:20px 14px; gap:6px; font-size:clamp(34px,4vw,60px); font-weight:800; line-height:1.15; font-variant-numeric:tabular-nums;}
+.dday-box-bottom .highlight{font-size:clamp(22px,2.2vw,32px); padding:0; line-height:1.2;}
+.dday-box-bottom div:not(.dday-message) br{display:none;}
+.dday-box-bottom #today-date{font-size:clamp(22px,2.1vw,30px);}
+.dday-box-bottom .dday-message{display:block; align-content:center; font-size:clamp(20px,2vw,28px);}
+
+/* 버튼 안의 숨긴 글자가 자리를 차지하지 않도록, 아이콘을 버튼 정중앙에 고정 */
+#pause-btn,.dark-mode-btn{position:relative;}
+#pause-btn::before,.dark-mode-btn::before,body.dark-mode .dark-mode-btn::before{position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); margin:0;}
+
+/* ===== D-day 글씨를 공지 크기에 맞춤 ===== */
+.dday-box-bottom div{min-height:110px;}
+.dday-box-bottom div,.dday-box-bottom .highlight,.dday-box-bottom #today-date,.dday-box-bottom .dday-message{font-size:clamp(18px,3vw,24px);}
+
+/* ===== 오렌지 캐릭터 ===== */
+#mascot{display:none; position:fixed; right:14px; bottom:62px; width:110px; height:103px; fill:initial; stroke:none; z-index:998; pointer-events:none;}
+#main:not(.hidden) ~ #mascot{display:block;}
+#mascot .eye{transition:transform .08s linear;}
+@media (max-width:700px){ #mascot{width:76px; height:71px;} }
+
+/* ===== 캐릭터: 공지 화면에도 표시 + 눈 깜빡임 ===== */
+#notice:not(.hidden) ~ #mascot{display:block;}
+#mascot .eye > *{transform-box:view-box; transform-origin:50% 53.6%; animation:wink 4.5s infinite;}
+@keyframes wink{0%,93%,100%{transform:scaleY(1);} 96%{transform:scaleY(.08);}}
+
+/* ===== 캐릭터 기믹 ===== */
+#mascot{overflow:visible; pointer-events:auto; cursor:pointer; transform-origin:50% 100%; -webkit-tap-highlight-color:transparent;}
+#mascot.boing{animation:boing .55s ease;}
+@keyframes boing{25%{transform:scale(1.18,.75);} 55%{transform:translateY(-22px) scale(.9,1.12);} 80%{transform:scale(1.06,.94);}}
+#mascot .winter,#mascot .spring,#mascot .summer,#mascot .autumn,#mascot .band,#mascot .zzz,#mascot .say{display:none;}
+#mascot[data-season=winter] .winter,#mascot[data-season=spring] .spring,#mascot[data-season=summer] .summer,#mascot[data-season=autumn] .autumn,#mascot.exam .band,#mascot.sleep .zzz,#mascot.talk .say{display:inline;}
+#mascot.sleep .eye > *{animation:none; transform:scaleY(.1);}
+#mascot.sleep .zzz{animation:float 2s ease-in-out infinite;}
+@keyframes float{50%{transform:translateY(-5px);}}
+
+/* ===== 캐릭터 크기 축소 ===== */
+#mascot{width:88px; height:82px;}
+@media (max-width:700px){ #mascot{width:64px; height:60px;} }
+
+/* ===== 겨울 눈: 메인 화면에서만 ===== */
+#snow{display:none; position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:900;}
+#main:not(.hidden) ~ #snow.on{display:block;}
+#snow i{position:absolute; top:-12px; border-radius:50%; background:#b9cbe0; opacity:.8; animation:snowfall linear infinite;}
+body.dark-mode #snow i{background:#fff;}
+@keyframes snowfall{50%{margin-left:24px;} to{transform:translateY(105vh);}}
+@media (prefers-reduced-motion:reduce){ #snow{display:none !important;} }
+
+/* ===== 비 ===== */
+#snow.rain i{width:2px !important; height:22px !important; border-radius:2px; background:#6f9fd8; animation-name:rainfall; animation-duration:1s !important;}
+#snow.rain i:nth-child(3n){animation-duration:.8s !important;}
+#snow.rain i:nth-child(3n+1){animation-duration:1.25s !important;}
+body.dark-mode #snow.rain i{background:#9cc4f5;}
+@keyframes rainfall{to{transform:translateY(105vh);}}
+
+/* ===== 종료 화면 ===== */
+.timer-end-overlay{position:fixed; inset:0; z-index:3000; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2.5vh; padding:24px; overflow:hidden; cursor:pointer; color:#fff; background:radial-gradient(circle at 50% 35%,#ffb445,#f56300 75%); animation:end-in .45s ease both;}
+.end-check{position:relative; width:min(22vh,180px); aspect-ratio:1; border-radius:50%; display:grid; place-items:center; background:#fff; color:#f56300; box-shadow:0 20px 60px rgba(120,40,0,.3); animation:pop .6s cubic-bezier(.3,1.6,.5,1) both;}
+.end-check::before,.end-check::after{content:""; position:absolute; inset:0; border-radius:50%; border:2px solid rgba(255,255,255,.7); animation:ripple 2.4s ease-out infinite;}
+.end-check::after{animation-delay:1.2s;}
+.end-check svg{width:56%; height:56%; stroke-width:2.6; stroke-dasharray:24; animation:draw .5s .3s ease both;}
+.timer-end-overlay p{margin:2vh 0 0; font-size:clamp(24px,4vw,48px); font-weight:600;}
+.timer-end-overlay strong{font-size:clamp(56px,11vw,150px); line-height:1.1; letter-spacing:-.03em;}
+.timer-end-overlay small{margin-top:3vh; padding:14px 28px; border-radius:999px; font-size:clamp(15px,1.8vw,20px); background:rgba(255,255,255,.2); border:1px solid rgba(255,255,255,.5);}
+@keyframes end-in{from{opacity:0;}}
+@keyframes pop{from{transform:scale(.4); opacity:0;}}
+@keyframes draw{from{stroke-dashoffset:24;}}
+@keyframes ripple{to{transform:scale(2.6); opacity:0;}}
